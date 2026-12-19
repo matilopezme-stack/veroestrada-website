@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vero Estrada · Intenciones y Sabores</title>
+<meta name="description" content="Repostería artesanal que mezcla intenciones y sabores. Tortas, cheesecake, cupcakes y galletas hechos a mano por pedido.">
+<meta property="og:title" content="Vero Estrada · Intenciones y Sabores">
+<meta property="og:description" content="Repostería artesanal que mezcla intenciones y sabores. Pedidos por WhatsApp.">
+<meta property="og:image" content="assets/torta-caramelo.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 250'%3E%3Cpath fill='%237A4E3E' d='M88 4Q82 3 78 8L8 90Q4 97 12 96L185 52Q200 46 190 36Q150 10 88 4ZM6 110Q20 116 34 106Q46 98 58 104Q72 108 84 98Q96 90 108 96Q122 100 134 90Q146 82 158 88Q172 92 184 82Q196 76 198 86L198 92Q198 104 186 108L40 147L40 160L182 122Q198 120 200 134Q200 146 186 150L40 189L40 202L182 164Q198 160 200 174Q200 186 186 190L22 236Q6 240 6 222Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --cacao: #7A4E3E;
+    --cacao-dark: #5E3A2D;
+    --crema: #EAEEDB;
+    --crema-2: #F4F6EC;
+    --hueso: #E8E8E3;
+    --texto: #4A2F25;
+    --suave: #7d6a60;
+    --radius: 28px;
+    --max: 1180px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--crema); color: var(--texto);
+    font: 400 17px/1.65 "Montserrat", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3 { font-family: "Fredoka", "Montserrat", sans-serif; color: var(--cacao); line-height: 1.12; margin: 0; }
+  h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: .3px; }
+  h3 { font-size: 1.3rem; font-weight: 600; }
+  .wrap { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+  .eyebrow {
+    font-family: "Fredoka", sans-serif; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .28em; font-size: .8rem; color: var(--cacao); opacity: .85;
+  }
+  .cake { fill: currentColor; }
+  :focus-visible { outline: 3px solid var(--cacao); outline-offset: 3px; border-radius: 6px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--cacao); color: var(--crema-2);
+    padding: 14px 26px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: .98rem; border: 2px solid var(--cacao);
+    transition: transform .2s var(--ease), background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { background: var(--cacao-dark); transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(94,58,45,.6); }
+  .btn.ghost { background: transparent; color: var(--cacao); }
+  .btn.ghost:hover { background: rgba(122,78,62,.08); box-shadow: none; }
+  .btn.light { background: var(--crema-2); color: var(--cacao); border-color: var(--crema-2); }
+  .btn.light:hover { background: #fff; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+  /* Nav */
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 40;
+    transition: background .3s ease, box-shadow .3s ease, height .3s ease;
+  }
+  .nav.scrolled { background: color-mix(in srgb, var(--crema) 90%, transparent); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(122,78,62,.12); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; transition: height .3s ease; }
+  .nav.scrolled .wrap { height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cacao); }
+  .brand svg { width: 28px; height: 34px; }
+  .brand span { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; }
+  .menu { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .menu a { text-decoration: none; font-weight: 500; font-size: .95rem; position: relative; padding: 4px 0; }
+  .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--cacao); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+  .menu a:hover::after, .menu a.active::after { transform: scaleX(1); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .nav .btn { padding: 10px 18px; font-size: .9rem; }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(122,78,62,.3); background: transparent; place-items: center; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: var(--cacao); position: relative; transition: transform .25s ease, background .25s ease; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .menu-open .burger span { background: transparent; }
+  .menu-open .burger span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-open .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Hero */
+  .hero { position: relative; padding: 130px 0 90px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5rem); font-weight: 700; margin: 16px 0 22px; }
+  .hero h1 em { font-style: normal; position: relative; white-space: nowrap; }
+  .hero h1 em svg { position: absolute; left: 0; bottom: -.18em; width: 100%; height: .35em; color: var(--cacao); opacity: .35; }
+  .hero p.lead { font-size: 1.15rem; max-width: 36ch; margin: 0 0 34px; color: var(--suave); }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
+  .hero-meta div { font-size: .88rem; color: var(--suave); line-height: 1.4; }
+  .hero-meta strong { display: block; font-family: "Fredoka", sans-serif; font-size: 1.15rem; color: var(--cacao); font-weight: 600; }
+
+  .hero-art { position: relative; aspect-ratio: 1 / 1.08; }
+  .hero-art .main {
+    position: absolute; inset: 0 8% 0 10%; border-radius: 999px 999px 32px 32px; overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(94,58,45,.6);
+  }
+  .hero-art .main img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .hero-art .float {
+    position: absolute; border-radius: 50%; overflow: hidden; border: 8px solid var(--crema-2);
+    box-shadow: 0 24px 50px -24px rgba(94,58,45,.6); will-change: transform;
+  }
+  .hero-art .f1 { width: 38%; aspect-ratio: 1; left: -4%; bottom: 6%; }
+  .hero-art .f2 { width: 26%; aspect-ratio: 1; right: -2%; top: 14%; }
+  .hero-art .float img { width: 100%; height: 100%; object-fit: cover; }
+  .seal {
+    position: absolute; right: 2%; bottom: -2%; width: 132px; height: 132px; border-radius: 50%;
+    background: var(--cacao); color: var(--crema); display: grid; place-items: center;
+    box-shadow: 0 20px 40px -20px rgba(94,58,45,.8);
+  }
+  .seal svg.ring { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); animation: spin 22s linear infinite; }
+  .seal svg.ring text { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 2.6px; text-transform: uppercase; fill: var(--crema); }
+  .seal .cake { width: 34px; height: 40px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-blob { position: absolute; right: -12vw; top: -10vw; width: 52vw; aspect-ratio: 1; border-radius: 50%; background: var(--crema-2); z-index: -1; }
+
+  /* Wave */
+  .wave { display: block; width: 100%; height: 48px; color: var(--cacao); margin-bottom: -1px; }
+  .wave.flip { transform: scaleY(-1); margin: -1px 0 0; }
+
+  /* Marquee */
+  .marquee { background: var(--cacao); color: var(--crema); overflow: hidden; padding: 18px 0; }
+  .marquee .track { display: flex; gap: 48px; width: max-content; animation: slide 38s linear infinite; }
+  .marquee span { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.35rem; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 48px; white-space: nowrap; }
+  .marquee span::after { content: ""; width: 18px; height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 250'%3E%3Cpath d='M88 4Q82 3 78 8L8 90Q4 97 12 96L185 52Q200 46 190 36Q150 10 88 4ZM6 110Q20 116 34 106Q46 98 58 104Q72 108 84 98Q96 90 108 96Q122 100 134 90Q146 82 158 88Q172 92 184 82Q196 76 198 86L198 92Q198 104 186 108L40 147L40 160L182 122Q198 120 200 134Q200 146 186 150L40 189L40 202L182 164Q198 160 200 174Q200 186 186 190L22 236Q6 240 6 222Z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 250'%3E%3Cpath d='M88 4Q82 3 78 8L8 90Q4 97 12 96L185 52Q200 46 190 36Q150 10 88 4ZM6 110Q20 116 34 106Q46 98 58 104Q72 108 84 98Q96 90 108 96Q122 100 134 90Q146 82 158 88Q172 92 184 82Q196 76 198 86L198 92Q198 104 186 108L40 147L40 160L182 122Q198 120 200 134Q200 146 186 150L40 189L40 202L182 164Q198 160 200 174Q200 186 186 190L22 236Q6 240 6 222Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity: .7; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 110px 0; }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
+  .section-head h2 { margin: 12px 0 14px; }
+  .section-head p { color: var(--suave); margin: 0; }
+  .section-head p.subtitulo { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--cacao); font-size: clamp(1.25rem, 2.6vw, 1.6rem); margin: 0 0 10px; }
+
+  /* Nosotros */
+  .about .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; }
+  .about-photo { position: relative; }
+  .about-photo .frame { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 4.6; box-shadow: 0 40px 80px -40px rgba(94,58,45,.6); }
+  .about-photo .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+  .about-photo .tag-photo {
+    position: absolute; left: -18px; bottom: 34px; background: var(--crema-2); border-radius: 18px;
+    padding: 14px 20px; box-shadow: 0 20px 40px -24px rgba(94,58,45,.6); display: flex; gap: 12px; align-items: center;
+  }
+  .about-photo .tag-photo .cake { width: 26px; height: 31px; color: var(--cacao); }
+  .about-photo .tag-photo b { font-family: "Fredoka", sans-serif; color: var(--cacao); font-weight: 600; display: block; line-height: 1.2; }
+  .about-photo .tag-photo small { color: var(--suave); }
+  .about h2 { margin: 12px 0 22px; }
+  .about .lead-quote { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--cacao); line-height: 1.35; margin: 0 0 22px; }
+  .about p { margin: 0 0 16px; color: var(--suave); }
+  .about .firma { font-style: italic; color: var(--cacao); margin-top: 6px; }
+  .valores { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .valores li { padding: 7px 16px; border-radius: 999px; border: 1.5px solid rgba(122,78,62,.25); color: var(--cacao); font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem; transition: background .2s, color .2s; }
+  .valores li:hover { background: var(--cacao); color: var(--crema); }
+
+  /* Postres */
+  .postres { background: var(--crema-2); }
+  .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 auto 40px; }
+  .filters button {
+    border: 1.5px solid rgba(122,78,62,.25); background: transparent; border-radius: 999px;
+    padding: 9px 20px; font-weight: 600; font-size: .9rem; color: var(--cacao); transition: all .2s ease;
+  }
+  .filters button:hover { border-color: var(--cacao); }
+  .filters button[aria-pressed="true"] { background: var(--cacao); color: var(--crema); border-color: var(--cacao); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .product {
+    position: relative; border: 0; padding: 0; background: var(--crema); border-radius: 24px; overflow: hidden; text-align: left;
+    display: flex; flex-direction: column; transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .3s ease;
+  }
+  .product:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -28px rgba(94,58,45,.55); }
+  .product .ph { aspect-ratio: 4 / 4.4; overflow: hidden; position: relative; background: var(--cacao); }
+  .product .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .product:hover .ph img { transform: scale(1.07); }
+  .product .ph .badge { position: absolute; top: 14px; left: 14px; background: var(--crema-2); color: var(--cacao); border-radius: 999px; padding: 5px 12px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
+  .product .ph .plus { position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; background: var(--crema-2); color: var(--cacao); display: grid; place-items: center; font-size: 1.5rem; line-height: 1; transform: scale(.8); opacity: 0; transition: all .3s var(--ease); }
+  .product:hover .plus, .product:focus-visible .plus { transform: none; opacity: 1; }
+  .product .info { padding: 18px 20px 22px; }
+  .product h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .product p { margin: 0; color: var(--suave); font-size: .9rem; line-height: 1.5; }
+  .product.hide { display: none; }
+  .ph.illus { display: grid; place-items: center; background: linear-gradient(160deg, var(--cacao), var(--cacao-dark)); color: var(--crema); }
+  .ph.illus .cake { width: 30%; height: auto; aspect-ratio: 210 / 250; opacity: .9; }
+  .postres .more { text-align: center; margin-top: 44px; color: var(--suave); }
+  .postres .more a { color: var(--cacao); font-weight: 600; }
+
+  /* Manifesto with animated background */
+  .manifiesto { position: relative; padding: 150px 0; color: var(--crema); text-align: center; overflow: hidden; isolation: isolate; }
+  .manifiesto .bg { position: absolute; inset: -8% 0; z-index: -2; }
+  .manifiesto .bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05); }
+  .manifiesto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(74,47,37,.72), rgba(94,58,45,.82)); }
+  .manifiesto blockquote { margin: 0 auto; max-width: 860px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.3; }
+  .manifiesto .cake { width: 38px; height: 46px; margin: 0 auto 26px; display: block; }
+  .manifiesto .eyebrow { color: var(--crema); display: block; margin-top: 26px; }
+
+  /* Regalos (split with photo) */
+  .regalos .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .regalos .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3.3; box-shadow: 0 40px 80px -40px rgba(94,58,45,.6); }
+  .regalos .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .regalos h2 { margin: 12px 0 18px; }
+  .regalos p { color: var(--suave); margin: 0 0 22px; }
+  .ocasiones { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .ocasiones a {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 18px; border-radius: 999px;
+    background: var(--crema-2); border: 1.5px solid rgba(122,78,62,.18); color: var(--cacao);
+    font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; transition: all .2s ease;
+  }
+  .ocasiones a:hover { background: var(--cacao); color: var(--crema); border-color: var(--cacao); transform: translateY(-2px); }
+  .ocasiones a svg { width: 16px; height: 16px; fill: currentColor; opacity: 0; width: 0; transition: all .2s ease; }
+  .ocasiones a:hover svg { opacity: 1; width: 16px; }
+  .hint { font-size: .85rem; color: var(--suave); margin-top: -18px !important; }
+
+  /* Steps */
+  .pedidos { background: var(--crema-2); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
+  .step { background: var(--crema); border-radius: 24px; padding: 34px 28px; position: relative; overflow: hidden; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; margin-bottom: 18px;
+    width: 52px; height: 52px; border-radius: 50%; background: var(--cacao); color: var(--crema);
+    font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.4rem;
+  }
+  .step h3 { margin-bottom: 6px; }
+  .step p { margin: 0; color: var(--suave); font-size: .96rem; }
+
+  /* Contact */
+  .contact-card {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+    background: var(--hueso); border-radius: var(--radius); box-shadow: 0 30px 60px -36px rgba(94,58,45,.5);
+  }
+  .contact-card .body { padding: 56px 48px; }
+  .contact-card .body .eyebrow { display: block; margin: 8px 0 26px; font-size: .75rem; }
+  .contact-list { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 14px; }
+  .contact-list a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; color: var(--cacao); }
+  .contact-list a:hover { text-decoration: underline; }
+  .contact-list svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+  .contact-card .side { position: relative; min-height: 340px; }
+  .contact-card .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .contact-card .side svg.scallop { position: absolute; left: -1px; top: 0; height: 100%; width: 30px; color: var(--hueso); z-index: 1; }
+
+  footer { background: var(--cacao); color: var(--crema); padding: 44px 0 52px; text-align: center; }
+  footer .brand { justify-content: center; color: var(--crema); margin-bottom: 8px; }
+  footer p { margin: 4px 0; opacity: .8; font-size: .9rem; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30; height: 58px; min-width: 58px; padding: 0 17px; border-radius: 999px;
+    background: var(--cacao); color: var(--crema); display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600;
+    box-shadow: 0 12px 28px -10px rgba(94,58,45,.6); transition: transform .2s var(--ease); overflow: hidden;
+  }
+  .wa-float:hover { transform: scale(1.04); }
+  .wa-float svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+  .wa-float { gap: 0; }
+  .wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .4s var(--ease), margin .4s var(--ease); }
+  .wa-float:hover span { margin-left: 10px; }
+  .wa-float:hover span { max-width: 160px; }
+
+  /* Product dialog */
+  dialog.modal { border: 0; padding: 0; border-radius: 28px; max-width: 880px; width: calc(100% - 32px); background: var(--crema-2); color: var(--texto); box-shadow: 0 40px 100px -30px rgba(40,22,15,.6); }
+  dialog.modal::backdrop { background: rgba(50,30,22,.55); backdrop-filter: blur(4px); }
+  dialog.modal[open] { animation: pop .35s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .modal-inner { display: grid; grid-template-columns: 1fr 1fr; }
+  .modal-inner .m-ph { background: var(--cacao); min-height: 420px; position: relative; }
+  .modal-inner .m-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .modal-inner .m-body { padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .modal-inner h3 { font-size: 1.9rem; margin: 10px 0 14px; }
+  .modal-inner p { color: var(--suave); margin: 0 0 28px; }
+  .modal-close { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--crema-2); color: var(--cacao); font-size: 1.4rem; line-height: 1; z-index: 2; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
+
+  /* Reveal (only when JS is on) */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+    .marquee .track, .seal svg.ring { animation: none; }
+  }
+
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 880px) {
+    .burger { display: grid; }
+    .menu {
+      position: fixed; inset: 64px 12px auto; flex-direction: column; gap: 4px; padding: 14px;
+      background: var(--crema-2); border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(94,58,45,.6);
+      transform: translateY(-10px); opacity: 0; pointer-events: none; transition: all .25s var(--ease);
+    }
+    .menu a { display: block; padding: 12px 14px; font-size: 1.05rem; }
+    .menu a::after { display: none; }
+    .menu-open .menu { transform: none; opacity: 1; pointer-events: auto; }
+    .menu-open .nav { background: var(--crema); }
+    .hero { padding-top: 104px; }
+    .hero .wrap, .about .wrap, .regalos .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .hero-art { max-width: 460px; width: 100%; margin: 0 auto; }
+    .about-photo { max-width: 520px; }
+    .about-photo .tag-photo { left: 12px; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .contact-card { grid-template-columns: 1fr; }
+    .contact-card .side { min-height: 240px; order: -1; }
+    .contact-card .side svg.scallop { display: none; }
+    .modal-inner { grid-template-columns: 1fr; }
+    .modal-inner .m-ph { min-height: 260px; }
+    .modal-inner .m-body { padding: 30px 26px 34px; }
+  }
+  @media (max-width: 600px) {
+    .brand span { display: none; }
+    .nav .btn.pedir-nav { display: none; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .product .info { padding: 14px 14px 16px; }
+    .product h3 { font-size: 1rem; }
+    .product p { display: none; }
+    .contact-card .body { padding: 36px 24px; }
+    .contact-list a { word-break: break-all; }
+    .seal { width: 104px; height: 104px; }
+    .seal svg.ring text { font-size: 13.5px; }
+    .hero-meta { gap: 20px; }
+    .manifiesto { padding: 110px 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cake" viewBox="0 0 210 250"><path d="M88 4Q82 3 78 8L8 90Q4 97 12 96L185 52Q200 46 190 36Q150 10 88 4ZM6 110Q20 116 34 106Q46 98 58 104Q72 108 84 98Q96 90 108 96Q122 100 134 90Q146 82 158 88Q172 92 184 82Q196 76 198 86L198 92Q198 104 186 108L40 147L40 160L182 122Q198 120 200 134Q200 146 186 150L40 189L40 202L182 164Q198 160 200 174Q200 186 186 190L22 236Q6 240 6 222Z"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.5.01-4.74.07-.98.04-1.51.21-1.86.35-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.35-.3.88-.35 1.86C3.09 8.5 3.08 8.85 3.08 12s.01 3.5.07 4.74c.04.98.21 1.51.35 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.14.88.3 1.86.35 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.98-.04 1.51-.21 1.86-.35.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.35.3-.88.35-1.86.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.98-.21-1.51-.35-1.86a3.1 3.1 0 0 0-.75-1.15 3.1 3.1 0 0 0-1.15-.75c-.35-.14-.88-.3-1.86-.35C15.5 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 8.14a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.29-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Vero Estrada, inicio">
+      <svg class="cake"><use href="#cake"/></svg>
+      <span>Vero Estrada</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#postres">Postres</a></li>
+      <li><a href="#regalos">Regalos</a></li>
+      <li><a href="#pedidos">Cómo pedir</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn pedir-nav" data-wa="Hola Vero, quiero hacer un pedido 🍰" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Pedir</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-blob" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Repostería artesanal</span>
+        <h1>Postres hechos con <em>intención.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14c30-10 60-10 98-4s70 6 98-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+        <p class="lead">Tortas, cheesecake, cupcakes y galletas hechos a mano, por pedido, para que cada bocado diga lo que quieres decir.</p>
+        <div class="ctas">
+          <a class="btn" data-wa="Hola Vero, quiero hacer un pedido 🍰" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Haz tu pedido</a>
+          <a class="btn ghost" href="#postres">Ver postres</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Hecho a mano</strong>en nuestra cocina</div>
+          <div><strong>Por encargo</strong>a tu medida</div>
+          <div><strong>Con intención</strong>en cada capa</div>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt">
+        <div class="main"><img src="assets/torta-caramelo.webp" alt="Torta de chocolate con láminas de chocolate y caramelo" width="1079" height="1144" fetchpriority="high"></div>
+        <div class="float f1" data-depth="18"><img src="assets/cupcakes.webp" alt="Cupcakes de chocolate con nueces caramelizadas" width="975" height="1104"></div>
+        <div class="float f2" data-depth="-14"><img src="assets/torta-chocolate.jpg" alt="Porción de torta de chocolate con frutos rojos" width="534" height="739"></div>
+        <div class="seal" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ">Intenciones y sabores · hecho a mano · </textPath></text></svg>
+          <svg class="cake"><use href="#cake"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Dulzura</span><span>Placer</span><span>Sentido</span><span>Compartir</span><span>Artesanal</span><span>Hogar</span><span>Alegría</span>
+      <span>Dulzura</span><span>Placer</span><span>Sentido</span><span>Compartir</span><span>Artesanal</span><span>Hogar</span><span>Alegría</span>
+    </div>
+  </div>
+
+  <section id="nosotros" class="about">
+    <div class="wrap">
+      <div class="about-photo reveal">
+        <div class="frame"><img src="assets/vero-cocina.jpg" alt="Vero Estrada decorando una torta en su cocina" width="1600" height="1200" loading="lazy"></div>
+        <div class="tag-photo"><svg class="cake"><use href="#cake"/></svg><div><b>Vero Estrada</b><small>Repostera</small></div></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Nosotros</span>
+        <h2>Disfrutar lo que hacemos con alegría</h2>
+        <p class="lead-quote">“Somos una repostería artesanal que mezcla intenciones y sabores.”</p>
+        <p>Para mí siempre será un placer preparar los pedidos de los clientes. En el instante en que recibo el encargo, comienzo a pensar en todo lo que necesito, desde los ingredientes hasta la entrega puntual.</p>
+        <p>Amo lo que hago y me aseguro de que mis recetas lleven los mejores ingredientes, las más puras intenciones y el propósito de compartir alegría, dulzura y amor.</p>
+        <p>Trabajamos por pedido, con ingredientes de verdad y mucho cariño en cada capa.</p>
+        <p class="firma">— Vero</p>
+        <ul class="valores" aria-label="Lo que nos mueve">
+          <li>Dulzura</li><li>Placer</li><li>Sentido</li><li>Compartir</li><li>Artesanal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" style="color:var(--crema-2)"><path fill="currentColor" d="M0 48V24c50 0 50-20 100-20s50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20v24Z"/></svg>
+  <section id="postres" class="postres">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nuestros postres</span>
+        <h2>Para todos los antojos</h2>
+        <p class="subtitulo">Algunos de los favoritos</p>
+        <p>Toca cualquier postre para conocerlo y pedirlo. Pregúntanos por sabores de temporada y opciones personalizadas.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filtrar postres">
+        <button aria-pressed="true" data-filter="todos">Todos</button>
+        <button aria-pressed="false" data-filter="tortas">Tortas</button>
+        <button aria-pressed="false" data-filter="compartir">Para compartir</button>
+        <button aria-pressed="false" data-filter="eventos">Eventos</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="more reveal">¿Buscas algo distinto? <a data-wa="Hola Vero, quiero un postre personalizado 🍰" href="#" target="_blank" rel="noopener">Cuéntanos tu idea</a></p>
+    </div>
+  </section>
+
+  <section class="manifiesto" aria-label="Manifiesto">
+    <div class="bg" id="parallaxBg"><img src="assets/galletas-movimiento.gif" alt="" loading="lazy"></div>
+    <figure class="wrap reveal" style="margin-inline:auto">
+      <svg class="cake" aria-hidden="true"><use href="#cake"/></svg>
+      <blockquote>“Creemos que el sabor dulce está conectado con el afecto, el amor, la alegría, el placer y el disfrute.”</blockquote>
+      <figcaption class="eyebrow">Nuestro manifiesto</figcaption>
+    </figure>
+  </section>
+
+  <section id="regalos" class="regalos">
+    <div class="wrap">
+      <div class="photo reveal"><img src="assets/frasco-galletas.jpg" alt="Frasco de galletas de nueces atado con cordel" width="2000" height="1493" loading="lazy"></div>
+      <div class="reveal">
+        <span class="eyebrow">Regalos con intención</span>
+        <h2>Cada fecha tiene su sabor</h2>
+        <p>Un frasco de galletas, una caja de cupcakes o una torta para celebrar: cuéntanos qué quieres decir y lo convertimos en un detalle dulce.</p>
+        <ul class="ocasiones" id="ocasiones"></ul>
+        <p class="hint">Toca una ocasión y escríbenos directo por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pedidos" class="pedidos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cómo pedir</span>
+        <h2>Tu postre en tres pasos</h2>
+        <p>Todos nuestros postres se preparan por encargo. Te recomendamos pedir con anticipación.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Escríbenos</h3><p>Mándanos un WhatsApp con la fecha, la ocasión y cuántas personas son.</p></div>
+        <div class="step reveal"><h3>Elige tu postre</h3><p>Te ayudamos a escoger sabores y detalles, y te confirmamos el valor.</p></div>
+        <div class="step reveal"><h3>Disfruta</h3><p>Coordinamos la entrega o recogida. Solo queda compartir y disfrutar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="body">
+          <h2>Hablemos de tu próximo antojo</h2>
+          <span class="eyebrow">Vero Estrada · Intenciones y sabores</span>
+          <ul class="contact-list">
+            <li><a data-wa="" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>316 296 2476</a></li>
+            <li><a href="https://www.instagram.com/veroestradaintencionesysabores/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>@veroestradaintencionesysabores</a></li>          </ul>
+          <a class="btn" data-wa="Hola Vero, quiero hacer un pedido 🍰" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Escríbenos por WhatsApp</a>
+        </div>
+        <div class="side">
+          <svg class="scallop" viewBox="0 0 30 400" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h16c0 25 14 25 14 50s-14 25-14 50 14 25 14 50-14 25-14 50 14 25 14 50-14 25-14 50 14 25 14 50-14 25-14 50H0Z"/></svg>
+          <img src="assets/torta-flores.webp" alt="Torta decorada con flores en crema" width="1057" height="1171" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 48V24c50 0 50-20 100-20s50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20 50-20 100-20 50 20 100 20v24Z"/></svg>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg class="cake" style="width:24px;height:30px"><use href="#cake"/></svg><span style="display:inline">Vero Estrada</span></a>
+    <p>Intenciones y sabores · Repostería artesanal</p>
+    <p><a href="https://www.instagram.com/veroestradaintencionesysabores/" target="_blank" rel="noopener">Instagram</a> · <a data-wa="" href="#" target="_blank" rel="noopener">WhatsApp 316 296 2476</a></p>
+    <p style="margin-top:16px;opacity:.6">© <span id="y"></span> Vero Estrada</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Vero, quiero hacer un pedido 🍰" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg><span>Haz tu pedido</span></a>
+
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="modal-close" id="mClose" aria-label="Cerrar">×</button>
+  <div class="modal-inner">
+    <div class="m-ph" id="mPh"></div>
+    <div class="m-body">
+      <span class="eyebrow" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <a class="btn" id="mBtn" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Pedir este postre</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const WA = '573162962476';
+  const waLink = (msg) => 'https://wa.me/' + WA + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Productos: edita esta lista para cambiar el menú
+  const productos = [
+    { id: 'torta-personal', nombre: 'Torta personal de chocolate', cat: 'tortas', tag: 'La favorita', img: 'assets/torta-chocolate.jpg',
+      corto: 'Chocolate, ganache y frutos rojos.',
+      desc: 'Bizcocho húmedo de chocolate cubierto con ganache, con relleno de fresa y frutos rojos frescos. Un detalle pensado para una persona muy especial.' },
+    { id: 'torta-caramelo', nombre: 'Torta de chocolate y caramelo', cat: 'tortas', tag: 'Para celebrar', img: 'assets/torta-caramelo.webp',
+      corto: 'Crema de chocolate, láminas y caramelo.',
+      desc: 'Capas de bizcocho de chocolate con crema de chocolate, coronada con láminas de chocolate y un hilo generoso de caramelo.' },
+    { id: 'torta-flores', nombre: 'Tortas decoradas', cat: 'tortas', tag: 'A tu medida', img: 'assets/torta-flores.webp',
+      corto: 'Diseños delicados, como flores en crema.',
+      desc: 'Tortas para cumpleaños y fechas que importan, decoradas a mano con flores en crema y colores suaves. Cuéntanos tu idea y la diseñamos contigo.' },
+    { id: 'torta-limon', nombre: 'Torta de limón y frambuesas', cat: 'tortas', tag: 'Fresca', img: 'assets/torta-limon.webp',
+      corto: 'Capas suaves, crema y ralladura de limón.',
+      desc: 'Bizcocho en capas con crema suave, ralladura de limón y frambuesas frescas. Ligera, fresca y perfecta para compartir.' },
+    { id: 'cheesecake', nombre: 'Cheesecake', cat: 'tortas', tag: 'Clásico', img: '',
+      corto: 'Cremoso, suave y con base crocante.',
+      desc: 'Cremoso, suave y con base crocante. Un clásico que siempre se queda en la mesa. Pregúntanos por los sabores disponibles.' },
+    { id: 'cupcakes', nombre: 'Cupcakes de chocolate', cat: 'compartir', tag: 'Para regalar', img: 'assets/cupcakes.webp',
+      corto: 'Ganache, nueces caramelizadas y un corazón.',
+      desc: 'Cupcakes de chocolate con ganache, nueces caramelizadas y un corazón de chocolate. Un dulce regalo, para otros o para ti.' },
+    { id: 'galletas', nombre: 'Galletas de nueces', cat: 'compartir', tag: 'Para compartir', img: 'assets/galletas-nueces.jpg',
+      corto: 'Base de mantequilla, caramelo y nueces.',
+      desc: 'Base crocante de mantequilla con una capa de caramelo y nueces. Ideales para compartir, para la mesa de postres o en frasco de regalo.' },
+    { id: 'mini-tortas', nombre: 'Mini tortas', cat: 'eventos', tag: 'Eventos', img: 'assets/mini-tortas.jpg',
+      corto: 'Pequeños bocados para mesas de postres.',
+      desc: 'Mini tortas individuales cubiertas y decoradas, perfectas para mesas de postres, celebraciones y eventos.' }
+  ];
+
+  const cakeSvg = '<svg class="cake" aria-hidden="true"><use href="#cake"/></svg>';
+  const grid = document.getElementById('grid');
+  grid.innerHTML = productos.map(p => `
+    <button class="product reveal" data-id="${p.id}" data-cat="${p.cat}" aria-haspopup="dialog">
+      <div class="ph${p.img ? '' : ' illus'}">
+        ${p.img ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy">` : cakeSvg}
+        <span class="badge">${p.tag}</span><span class="plus" aria-hidden="true">+</span>
+      </div>
+      <div class="info"><h3>${p.nombre}</h3><p>${p.corto}</p></div>
+    </button>`).join('');
+
+  // Filtros
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.filter;
+    grid.querySelectorAll('.product').forEach(el => el.classList.toggle('hide', f !== 'todos' && el.dataset.cat !== f));
+  }));
+
+  // Modal de producto
+  const modal = document.getElementById('modal');
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.product'); if (!card) return;
+    const p = productos.find(x => x.id === card.dataset.id);
+    document.getElementById('mPh').innerHTML = p.img ? `<img src="${p.img}" alt="${p.nombre}">` : `<div class="ph illus" style="position:absolute;inset:0">${cakeSvg}</div>`;
+    document.getElementById('mTag').textContent = p.tag;
+    document.getElementById('mTitle').textContent = p.nombre;
+    document.getElementById('mDesc').textContent = p.desc;
+    document.getElementById('mBtn').href = waLink(`Hola Vero, me interesa: ${p.nombre} 🍰`);
+    modal.showModal();
+  });
+  document.getElementById('mClose').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+  // Ocasiones → WhatsApp
+  const ocasiones = ['Cumpleaños', 'Día de la Madre', 'Aniversarios', 'Agradecimientos', 'Reuniones', 'Regalos corporativos', 'Detalles “porque sí”'];
+  document.getElementById('ocasiones').innerHTML = ocasiones.map(o =>
+    `<li><a href="${waLink('Hola Vero, quiero un postre para: ' + o.replace(/[“”]/g, '') + ' 🍰')}" target="_blank" rel="noopener">${o}<svg><use href="#wa"/></svg></a></li>`).join('');
+
+  // Menú móvil
+  const burger = document.getElementById('burger');
+  const toggleMenu = (open) => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => toggleMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Nav al hacer scroll + sección activa
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('#menu a')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bg = document.getElementById('parallaxBg');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 20);
+    if (!reduce && bg) {
+      const r = bg.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) bg.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.12}px)`;
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+  }
+
+  // Parallax suave de las fotos del inicio con el mouse
+  const art = document.getElementById('heroArt');
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    art.parentElement.addEventListener('mousemove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      art.querySelectorAll('[data-depth]').forEach(el => {
+        const d = +el.dataset.depth; el.style.transform = `translate(${x * d}px, ${y * d}px)`;
+      });
+    });
+  }
+
+  // Aparición al hacer scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>

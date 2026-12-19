@@ -1,0 +1,14 @@
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configuración local de Claude Code (personal, no compartir)
+.claude/settings.local.json
+.claude/tmp/
+
+# Archivos temporales y secretos (por si se agregan en el futuro)
+*.tmp
+*.log
+.env
+.env.*
